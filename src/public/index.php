@@ -1,16 +1,15 @@
 <?php
-require '../vendor/autoload.php';
 
-// 類別先import進來
-use Demo\Hello\Lara;
-use Demo\Hello\Someone;
-$lara= new Lara();
-$vincent= new Someone('Vincent');
+use Monolog\Level;
+use Monolog\Logger;
+use Monolog\Handler\StreamHandler;
 
-// 類別未先import進來
-$mary= new \Demo\Hello\Someone('Mary');
-$john= new Demo\Hello\Someone('John');
-$hello= new Demo\HelloWorld();
+// 建立 Logger
+$log = new Logger('WISD');
 
-use Demo\HelloWorld as World; // 類別另取別名
-$world = new World();
+// 指定 log 檔案路徑與等級
+$log->pushHandler(new StreamHandler(__DIR__ . '/my.log', Level::Warning));
+
+// 寫入 log
+$log->warning('這是警告訊息');
+$log->error('這是錯誤訊息');
